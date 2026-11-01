@@ -19,7 +19,7 @@
  *   loop_status — check loop state
  */
 
-import type { ExtensionAPI } from '@anthropic-ai/claude-code'
+import type { ExtensionAPI } from '@earendil-works/pi-coding-agent'
 import { execSync } from 'child_process'
 
 interface LoopState {
@@ -103,13 +103,13 @@ function parsePipeline(def: string): PipelineStep[] {
 export default function init(pi: ExtensionAPI) {
 
   // Signal tool — agent calls this when goal is reached
-  pi.addTool({
-    name: 'loop_done',
+  pi.registerTool({
+    name: 'loop_done', label: 'loop_done',
     description: 'Signal that the loop goal has been achieved. Only call when the breakout condition is satisfied.',
     parameters: { type: 'object', properties: {
       reason: { type: 'string', description: 'Why the goal is achieved' },
     }},
-    handler: async (params: { reason?: string }) => {
+    execute: async (_toolCallId, params: { reason?: string }) => {
       if (!state.active) return 'No active loop.'
       state.goalReached = true
       state.active = false
@@ -119,11 +119,11 @@ export default function init(pi: ExtensionAPI) {
     },
   })
 
-  pi.addTool({
-    name: 'loop_status',
+  pi.registerTool({
+    name: 'loop_status', label: 'loop_status',
     description: 'Check current loop state.',
     parameters: { type: 'object', properties: {} },
-    handler: async () => formatStatus(),
+    execute: async () => formatStatus(),
   })
 
   // Hook into agent_end to continue loops
@@ -199,9 +199,7 @@ export default function init(pi: ExtensionAPI) {
     }
   })
 
-  pi.addCommand({
-    name: 'loop',
-    description: 'Agent loop — goal, passes, or pipeline with [D]/[N] gates',
+  pi.registerCommand('loop', {description: 'Agent loop — goal, passes, or pipeline with [D]/[N] gates',
     handler: async (args) => {
       const parts = args.trim().split(/\s+/)
       const sub = parts[0]?.toLowerCase()
