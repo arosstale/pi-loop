@@ -3,7 +3,17 @@
   "version": "1.0.0",
   "description": "Agent loop for Pi. Goal-driven, fixed-pass, and pipeline loops with [D]/[N] gates. Inspired by pi-stories Blueprint Engine.",
   "keywords": [
-    "pi-package"
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "loop",
+    "goal-driven",
+    "fixed-pass",
+    "pipeline",
+    "loops",
+    "gates",
+    "inspired",
+    "pi-stories"
   ],
   "license": "MIT",
   "author": "artale",
