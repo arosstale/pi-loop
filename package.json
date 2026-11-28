@@ -1,6 +1,6 @@
 {
   "name": "@artale/pi-loop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agent loop for Pi. Goal-driven, fixed-pass, and pipeline loops with [D]/[N] gates. Inspired by pi-stories Blueprint Engine.",
   "keywords": [
     "pi-package",
@@ -19,8 +19,7 @@
   "author": "artale",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/artale93/gh-repo.git",
-    "directory": "packages/pi-loop"
+    "url": "git+https://github.com/arosstale/pi-loop.git"
   },
   "files": [
     "src/extension.ts"
@@ -44,9 +43,9 @@
     "build": "echo \"build ok\""
   },
   "dependencies": {},
-  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-loop",
+  "homepage": "https://github.com/arosstale/pi-loop#readme",
   "bugs": {
-    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+    "url": "https://github.com/arosstale/pi-loop/issues"
   },
   "publishConfig": {
     "access": "public"
